@@ -123,3 +123,17 @@ fb = fundo_cena('cena_line.png', 460, 700)
 peca('story_line-completa.png', fb, FUNDO_LOGO + TOPO + DATA(1110, 76) + SELO(1240, 'line-up', 30, 280) + lista2(1340, 54, 74), (230, 1.0)); os.remove(F + fb)
 fb = fundo_cena('cena_line.png', 440, 640)
 peca('feed_line-completa.png', fb, topo(60, 460) + DATA(880, 64) + SELO(985, 'line-up', 24, 220) + lista2(1070, 44, 60), (150, 2.0), H=1350, y0=250); os.remove(F + fb)
+# ==== FEED 4:5 de cada postagem (mesma cena do story, mesmo padrão do feed do line-up) ====
+FUNDO_LOGO_F = "<div style='position:absolute;left:220px;right:220px;top:0px;height:230px;background:radial-gradient(ellipse at 50% 45%,rgba(6,1,2,.8),rgba(6,1,2,.45) 45%,rgba(6,1,2,0) 72%)'></div>"
+def feed_cena(nome, cena, selo, msg, y0=250, y_neon=640):
+    fb = fundo_cena(cena, 440, y_neon)
+    peca(nome, fb, FUNDO_LOGO_F + topo(60, 460) + DATA(880, 64) + SELO(985, selo, 24, 220) + MSG(1070, msg, 72), (150, 2.0), H=1350, y0=y0); os.remove(F + fb)
+# enquadramento por cena (y0 = corte da cena 9:16, y_neon = altura do neon na cena inteira)
+QUADRO = {'cena_faltam7.png': (420, 900)}   # champanhe: desce o corte para o neon ficar abaixo da torre
+for d, cena in zip(DIAS, ['cena_faltam10.png', 'cena_faltam7.png', 'cena_faltam3.png', 'cena_falta1.png']):
+    y0, yn = QUADRO.get(cena, (250, 640))
+    feed_cena(f'feed_contagem_faltam-{d}.png', cena, 'falta' if d == 1 else 'faltam', f"{d} {'dia' if d == 1 else 'dias'}.", y0, yn)
+feed_cena('feed_e-hoje.png', 'cena_ehoje.png', 'é hoje', 'a cortina abre.')
+# bilhetes: sem neon, logos embaixo do objeto como no story
+peca('feed_ingressos.png', 'grav_ingressos.png', topo(800, 440) + SELO(950, 'ingressos', 26, 240) + MSG(1035, 'no link.', 80), (150, 1.6), H=1350, y0=170)
+peca('feed_ultimos-ingressos.png', 'grav_ultimo.png', topo(870, 440) + DATA(975, 64) + MSG(1105, 'corre.', 80), (150, 1.6), H=1350, y0=190)
