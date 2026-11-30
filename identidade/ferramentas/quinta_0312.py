@@ -17,7 +17,7 @@ CSS = f"""@font-face{{font-family:Fr;font-style:italic;font-weight:100 900;src:u
 .m{{position:absolute;font-family:FrR;font-weight:420;color:{MED};white-space:nowrap;font-variation-settings:"opsz" 14,"WONK" 0;letter-spacing:.01em;font-feature-settings:"lnum";text-shadow:0 1px 14px rgba(8,4,18,.9)}}
 .c{{color:{CREME}}}
 #nomes{{position:absolute;left:60px;right:60px;top:560px}}
-.n{{display:block;font-family:Fr;font-style:italic;white-space:nowrap;letter-spacing:-.025em;line-height:.9;font-variation-settings:"WONK" 1,"SOFT" 50;text-shadow:0 4px 40px rgba(8,4,18,.55)}}
+.n{{display:block;font-family:Fr;font-style:italic;white-space:nowrap;letter-spacing:-.025em;line-height:1.0;font-variation-settings:"WONK" 1,"SOFT" 50;text-shadow:0 4px 40px rgba(8,4,18,.55)}}
 .n.h{{font-weight:620;color:{CREME}}} .n.o{{font-weight:430;color:{LAV}}} .n.o:nth-child(odd){{color:{CREME}}}
 .dj{{font-family:FrR;font-size:26px;letter-spacing:.06em;color:{LAV};margin:0 0 6px 6px;display:block;font-variation-settings:"opsz" 14}}"""
 HTML = (f"<img src='data:image/png;base64,{b64(LL)}' style='position:absolute;left:64px;top:62px;width:200px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.85))'>"
@@ -27,7 +27,7 @@ HTML = (f"<img src='data:image/png;base64,{b64(LL)}' style='position:absolute;le
   "<div class='m c' style='left:64px;bottom:64px;font-size:27px'>na Bally Club</div>"
   "<div class='m' style='right:64px;bottom:64px;font-size:27px'>ingressos no link da bio.</div>")
 FIT = """() => { const box = document.getElementById('nomes'); const max = box.clientWidth;
-  document.querySelectorAll('.n').forEach(el => { let s = el.classList.contains('h') ? 230 : 112; el.style.fontSize = s + 'px';
+  document.querySelectorAll('.n').forEach(el => { let s = el.classList.contains('h') ? 132 : 70; el.style.fontSize = s + 'px';
     el.style.display = 'inline-block'; while (el.scrollWidth > max && s > 40) { s -= 2; el.style.fontSize = s + 'px'; } el.style.display = 'block'; });
   const r = box.getBoundingClientRect(); box.style.top = (1215 - r.height) + 'px'; return box.getBoundingClientRect().bottom; }"""
 def coluna(f):
