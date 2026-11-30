@@ -93,8 +93,12 @@ peca('story_ingressos.png', 'cortina_aberta.png', TOPO +
 peca('story_ultimos-ingressos.png', 'cortina_aberta.png', TOPO +
      "<div class='c cap' style='top:1355px;font-size:34px'>corre</div>"
      "<div class='c ouro' style='top:1400px;font-size:150px'>últimos<br>ingressos.</div>", (170, 1.9))
+def STD(top, fs, linha):
+    # selo discreto: SAVE THE DATE em Cinzel espaçado, entre dois fios dourados
+    fio = lambda y: f"<div style='position:absolute;left:{540 - linha // 2}px;width:{linha}px;top:{y}px;height:1.5px;background:linear-gradient(90deg,rgba(232,196,110,0),#e8c46e,rgba(232,196,110,0))'></div>"
+    return fio(top) + f"<div class='c cap' style='top:{top + round(fs * .55)}px;font-size:{fs}px;letter-spacing:.5em;padding-left:.5em;color:#f0d9a0'>save the date</div>" + fio(top + round(fs * 2.25))
 # save the date (sáb 05.12, junto com o reels da revelação) — fundo já traz o neon e "18.12 sexta-feira"
 peca('story_save-the-date.png', 'cortina_aberta.png', TOPO +
-     "<div class='c ouro' style='top:1380px;font-size:150px'>save<br>the date.</div>", (170, 1.9))
+     STD(1330, 44, 300), (170, 1.9))
 peca('feed_save-the-date.png', 'cortina_aberta.png', topo(70, 480) +
-     "<div class='c ouro' style='top:1000px;font-size:120px'>save the date.</div>", (135, 2.0), H=1350, y0=340)
+     STD(1080, 34, 230), (150, 2.0), H=1350, y0=250)
