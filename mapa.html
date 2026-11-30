@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa da Xmas Party · why not?</title>
+  <meta name="description" content="Escolha seu espaço na festa de Natal da why not?, sexta, 18.12.">
+  <meta property="og:title" content="Xmas Party · why not?">
+  <meta property="og:description" content="Sexta, 18.12. Escolha seu espaço no mapa.">
+  <meta property="og:image" content="https://whynot-wine.vercel.app/assets/natal/aberta.jpg">
+  <meta name="theme-color" content="#170407">
+  <link rel="icon" href="assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Hanken+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=63">
+</head>
+<body class="page-camarotes cam-quinta tema-natal" data-mapa="natal">
+  <header class="topbar">
+    <a href="./" class="topbar__mark" aria-label="why not? — voltar para o início">why not?</a>
+    <a href="./" class="topbar__link">Início</a>
+  </header>
+
+  <main class="cam">
+    <p class="cam__quando">Xmas Party · sexta, 18.12</p>
+
+    <!-- aparece enquanto config.mapaNatal.imagem estiver vazia -->
+    <section id="mapa-breve">
+      <h1 class="cam__title">O mapa tá chegando</h1>
+      <p class="cam__lead">Os espaços da festa saem primeiro no grupo.</p>
+      <a class="btn natal__btn" id="mapa-grupo" target="_blank" rel="noopener" hidden>Quero saber primeiro</a>
+    </section>
+
+    <div id="mapa-pronto" hidden>
+      <h1 class="cam__title">Escolha seu espaço</h1>
+      <p class="cam__lead">Toque no espaço que você quer no mapa. A conversa abre no WhatsApp com a mensagem pronta, e a gente te passa valores e disponibilidade.</p>
+      <figure class="map map--natal">
+        <img id="mapa-img" alt="">
+        <svg class="map__spots" id="mapa-spots" role="group" aria-label="Espaços do mapa"></svg>
+        <p class="map__tip" id="map-tip" aria-hidden="true"></p>
+      </figure>
+      <section class="cam__list" aria-labelledby="cam-list-title">
+        <h2 id="cam-list-title" class="cam__subtitle">Ou escolha aqui</h2>
+        <div id="mapa-lista"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot"><a data-href="instagram" data-bind="instagramHandle"></a></footer>
+
+  <script src="config.js?v=62"></script>
+  <script src="camarotes.js?v=62"></script>
+</body>
+</html>

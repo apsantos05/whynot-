@@ -54,6 +54,20 @@ window.WHYNOT = {
     data: "2026-12-18",
   },
 
+  // MAPA da festa do dia 18.12 (página /mapa). Enquanto "imagem" estiver vazia, a página mostra
+  // "o mapa tá chegando" e o botão da página inicial não aparece.
+  // espacos: { nome, grupo, pontos, reservado }, com "pontos" nas coordenadas da imagem ("x,y x,y x,y").
+  mapaNatal: {
+    imagem: "",                         // ex.: "assets/natal/mapa.png"
+    largura: 0, altura: 0,              // tamanho da imagem em pixels
+    alt: "",                            // descrição do mapa
+    festa: "Xmas Party why not?",
+    data: "18/12",
+    whatsapp: "5517933009122",
+    mensagem: "Oi! Vim pelo site da why not? e quero reservar o *{espaco}* para a *{festa}* do dia *{data}*. Ainda está disponível? Pode me passar os valores e como funciona a reserva?",
+    espacos: [],
+  },
+
   // Line-up da semana (página inicial). Toda semana: troque o arquivo assets/semana/line-up.jpg
   // pelo banner novo (1024×600) e mude "data" para o dia da quinta (AAAA-MM-DD).
   // Depois desse dia o banner some sozinho até você colocar o da próxima quinta.
@@ -78,3 +92,13 @@ window.WHYNOT = {
   instagram: "https://instagram.com/whynot.sjrp",
   instagramHandle: "@whynot.sjrp",
 };
+
+// Cores de Natal no site todo (início, camarotes e mapa), nas mesmas datas de "natal".
+(() => {
+  const n = window.WHYNOT.natal, agora = Date.now();
+  window.WHYNOT.natalAtivo = !!n && (new URLSearchParams(location.search).has("natal")
+    || (agora >= Date.parse(n.de) && agora < Date.parse(n.ate)));
+  if (!window.WHYNOT.natalAtivo) return;
+  document.body.classList.add("tema-natal");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#170407");
+})();

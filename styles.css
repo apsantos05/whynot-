@@ -959,3 +959,45 @@ body.com-natal .natal-neve { display: block; position: fixed; inset: 0; width: 1
   .natal-luzes .luz, .natal-chip, .natal__toque, .natal__palco.is-aberta .natal__fundo { animation: none; }
   .natal__pano { transition: none; }
 }
+
+/* =====================================================================
+   TEMA DE NATAL: cores do site todo (config.natal liga e desliga)
+   Veludo vermelho, verde-pinheiro, dourado e marfim.
+   ===================================================================== */
+body.quinta.tema-natal {
+  --q-bg: #170407; --q-hi: #fff3d6; --q-mid: #e0c58c; --q-line: #5a3a22; --q-red: #ff4a52;
+  background:
+    radial-gradient(ellipse 75% 560px at 50% 240px, #6d0b18 0%, transparent 72%),
+    radial-gradient(ellipse 60% 620px at 0% 62%, #0d4526 0%, transparent 72%),
+    radial-gradient(ellipse 60% 620px at 100% 82%, #0d4526 0%, transparent 72%),
+    #170407;
+}
+body.tema-natal .q-top__logo { color: #fff3d6; text-shadow: -1px 1px 0 #f3d98f, -2px 2px 0 #d61c2a, -3px 3px 0 #8a1020, -4px 4px 0 #3d0810; }
+body.tema-natal .q-title__sub { color: #f3d98f; }
+body.tema-natal .btn.btn--lav {
+  background: linear-gradient(180deg, #d41a27, #b00f1b); color: #fff6e6;
+  box-shadow: -2px 2px 0 #e8c46e, -4px 4px 0 #0d4526, 0 0 32px rgb(255 42 54 / .3);
+}
+body.tema-natal .btn.btn--lav:hover { box-shadow: -3px 3px 0 #e8c46e, -6px 6px 0 #0d4526, 0 0 44px rgb(255 42 54 / .45); }
+body.tema-natal .btn.btn--lav-outline { background: #0d3b21; color: #fff3d6; box-shadow: inset 0 0 0 1.5px #e8c46e; }
+body.tema-natal .btn.btn--lav-outline:hover { background: #14532f; }
+body.tema-natal .q-semana__tag { background: #f3d98f; color: #2a0408; box-shadow: 0 0 0 6px rgb(243 217 143 / .1), 0 0 40px rgb(243 217 143 / .35); }
+body.tema-natal .q-semana__frame {
+  background: conic-gradient(from var(--q-ang, 0deg), #f3d98f, #d61c2a, #0d4526, #e8c46e, #f3d98f);
+  box-shadow: 0 0 60px -10px rgb(255 42 54 / .5), 0 40px 90px -30px rgb(0 0 0 / .9);
+}
+body.tema-natal .q-especial { border-color: #e8c46e; }
+body.tema-natal .q-foot__bally, body.tema-natal .cam__bally { filter: sepia(1) saturate(2.2) hue-rotate(-6deg); opacity: .95; }
+
+body.page-camarotes.tema-natal {
+  --abyss: #170407; --ice: #fff3d6; --frost: #e0c58c; --tide: #5a3a22;
+  background:
+    radial-gradient(ellipse 80% 520px at 50% 0, #6d0b18 0%, transparent 72%),
+    radial-gradient(ellipse 70% 560px at 50% 100%, #0d4526 0%, transparent 72%),
+    #170407;
+}
+body.tema-natal .topbar__mark, body.tema-natal .cam__title { text-shadow: -1px 1px 0 #f3d98f, -2px 2px 0 #d61c2a, -3px 3px 0 #8a1020, -4px 4px 0 #3d0810; }
+body.page-camarotes.tema-natal .map:not(.map--natal) img { filter: sepia(1) saturate(1.7) hue-rotate(-6deg); }
+body.page-camarotes.tema-natal .spot:hover polygon, body.page-camarotes.tema-natal .spot:focus-visible polygon { fill: rgb(214 28 42 / .45); stroke: #f3d98f; }
+body.page-camarotes.tema-natal .chip:hover { background: rgb(13 69 38 / .7); }
+body.tema-natal .q-title__sub { margin-top: .3em; }

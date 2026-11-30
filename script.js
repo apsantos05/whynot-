@@ -247,8 +247,11 @@
   const quinta = document.body.classList.contains("quinta");
   const comAfter = document.body.classList.contains("com-after");
   const baruc = document.body.classList.contains("tema-baruc") && !comAfter;
+  const natal = document.body.classList.contains("tema-natal");
   const ramp = (() => {
-    const stops = baruc
+    const stops = natal   // dourado, vermelho, vinho
+      ? [[0, [0xf3, 0xd9, 0x8f]], [0.22, [0xd6, 0x1c, 0x2a]], [0.6, [0x6a, 0x0b, 0x17]], [1, [0x17, 0x04, 0x07]]]
+      : baruc
       ? [[0, [0xf0, 0xb8, 0xbc]], [0.3, [0xe3, 0x26, 0x2e]], [0.65, [0x6e, 0x12, 0x22]], [1, [0x0c, 0x06, 0x08]]]
       : comAfter
       ? [[0, [0xd6, 0xd8, 0xda]], [0.35, [0x8a, 0x8e, 0x92]], [0.7, [0x26, 0x28, 0x2b]], [1, [0x08, 0x09, 0x0a]]]

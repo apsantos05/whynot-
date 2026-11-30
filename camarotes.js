@@ -1,10 +1,41 @@
 (() => {
   const C = window.WHYNOT;
-  const cfg = C.camarotes || {};
+  const ehNatal = document.body.dataset.mapa === "natal";
+  const cfg = (ehNatal ? C.mapaNatal : C.camarotes) || {};
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
   $$('[data-bind="instagramHandle"]').forEach((el) => { el.textContent = C.instagramHandle; });
   $$('[data-href="instagram"]').forEach((el) => { el.href = C.instagram; });
+
+  // mapa do dia 18 (body data-mapa="natal"): espaços e imagem vêm do config
+  if (ehNatal) {
+    const pronto = !!cfg.imagem;
+    document.getElementById("mapa-breve").hidden = pronto;
+    document.getElementById("mapa-pronto").hidden = !pronto;
+    const g = document.getElementById("mapa-grupo");
+    if (C.grupo) { g.href = C.grupo; g.hidden = false; }
+    if (!pronto) return;
+    const img = document.getElementById("mapa-img");
+    img.width = cfg.largura; img.height = cfg.altura; img.alt = cfg.alt || "Mapa da festa"; img.src = cfg.imagem;
+    const svg = document.getElementById("mapa-spots");
+    svg.setAttribute("viewBox", `0 0 ${cfg.largura} ${cfg.altura}`);
+    const NS = "http://www.w3.org/2000/svg", grupos = new Map();
+    cfg.espacos.forEach((e) => {
+      const a = document.createElementNS(NS, "a"), pol = document.createElementNS(NS, "polygon");
+      a.setAttribute("class", "spot"); a.dataset.espaco = e.nome;
+      pol.setAttribute("points", e.pontos); a.append(pol); svg.append(a);
+      if (!grupos.has(e.grupo)) {
+        const bloco = document.createElement("div"), rot = document.createElement("p"), chips = document.createElement("div");
+        bloco.className = "cam__group"; rot.className = "cam__label"; chips.className = "cam__chips";
+        rot.textContent = e.grupo; bloco.append(rot, chips);
+        document.getElementById("mapa-lista").append(bloco); grupos.set(e.grupo, chips);
+      }
+      const c = document.createElement("a");
+      c.className = "chip"; c.dataset.espaco = e.nome; c.textContent = e.nome;
+      grupos.get(e.grupo).append(c);
+    });
+    cfg.reservados = cfg.espacos.filter((e) => e.reservado).map((e) => e.nome);
+  }
 
   // data da próxima quinta (ou de hoje, se hoje for quinta), no fuso de Brasília: "19/11"
   const proximaQuinta = () => {
@@ -16,8 +47,8 @@
   };
   // camarotes.html?festa=after → reserva para o after (nome e data vêm de config.after.camarote)
   const after = new URLSearchParams(location.search).get("festa") === "after" && C.after?.camarote;
-  const festa = after ? after.nome : "quinta, por que não?";
-  const data = after ? after.data : proximaQuinta();
+  const festa = ehNatal ? cfg.festa : after ? after.nome : "quinta, por que não?";
+  const data = ehNatal ? cfg.data : after ? after.data : proximaQuinta();
   const quando = document.getElementById("cam-quando");
   if (quando) quando.textContent = `${festa} · ${data}`;
   if (after) document.title = `Camarotes · ${festa}`;

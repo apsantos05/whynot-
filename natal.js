@@ -9,8 +9,7 @@
   const C = window.WHYNOT || {};
   const N = C.natal;
   const $ = (s, el = document) => el.querySelector(s);
-  const forcar = new URLSearchParams(location.search).has("natal");
-  if (!N || (!forcar && !(Date.now() >= Date.parse(N.de) && Date.now() < Date.parse(N.ate)))) return;
+  if (!N || !C.natalAtivo) return;
 
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const box = $("#natal");
@@ -162,6 +161,9 @@
   const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
   const dias = Math.round((Date.parse(N.data) - Date.parse(hoje)) / 86400000);
   $("#natal-faltam").innerHTML = dias > 1 ? `faltam <b>${dias}</b> dias.` : dias === 1 ? "falta <b>1</b> dia." : "<b>é hoje.</b>";
+
+  const mapa = $("#natal-mapa");
+  if (mapa && C.mapaNatal?.imagem) mapa.hidden = false;
 
   const grupo = $("#natal-grupo");
   if (C.grupo) { grupo.href = C.grupo; grupo.hidden = false; }
