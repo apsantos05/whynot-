@@ -73,6 +73,7 @@ def DATA(top, fs=96):
 def fio(y, w):
     return f"<div style='position:absolute;left:{540 - w // 2}px;width:{w}px;top:{y}px;height:1.5px;background:linear-gradient(90deg,rgba(232,196,110,0),#e8c46e,rgba(232,196,110,0))'></div>"
 def SELO(top, txt, fs, w):   # rótulo entre fios (save the date, line-up, faltam...)
+    w = max(w, round(len(txt) * fs * 1.05) + 60)
     return fio(top, w) + f"<div class='c cap' style='top:{top + round(fs * .55)}px;font-size:{fs}px;letter-spacing:.5em;padding-left:.5em;color:#f0d9a0'>{txt}</div>" + fio(top + round(fs * 2.25), w)
 def MSG(top, txt, fs):       # mensagem principal em dourado, escala única
     return f"<div class='c ouro' style='top:{top}px;font-size:{fs}px'>{txt}</div>"
