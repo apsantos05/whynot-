@@ -1002,3 +1002,6 @@ body.page-camarotes.tema-natal .spot:hover polygon, body.page-camarotes.tema-nat
 body.page-camarotes.tema-natal .chip:hover { background: rgb(13 69 38 / .7); }
 body.tema-natal .q-title__sub { margin-top: .3em; }
 body.page-camarotes .map--natal .spot.is-reserved polygon, body.page-camarotes .map--natal .spot.is-reserved:hover polygon { fill: rgb(23 4 7 / .82); stroke: rgb(243 217 143 / .45); }
+
+.natal__casa { display: block; width: min(72%, 260px); height: auto; margin: 10px 0 2px; }
+.cam .natal__casa { margin: 0 0 18px; width: 210px; }

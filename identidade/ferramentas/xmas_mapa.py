@@ -31,7 +31,7 @@ def txt(x, y, t, fs=17, cor=MARFIM, rot=0):
 
 s = ret(1, 1, W - 2, H - 2, VINHO, OURO, 2)
 s += ret(1, 1, 122, 293, 'none') + txt(60, 147, 'ENTRADA', 18, rot=90)
-s += ret(123, 1, 211, 88, '#46161d')
+s += ret(123, 1, 211, 88, '#241013', '#7a5a3a') + txt(228, 45, 'SEM ACESSO', 14, '#b89a6a')
 s += ret(410, 1, 62, 131, VERM) + txt(441, 67, 'CAIXA', 17, rot=-90)
 s += ret(410, 132, 62, 248, VERDE) + txt(441, 256, 'BAR', 18, rot=-90)
 s += txt(271, 262, 'PISTA', 21, OURO)

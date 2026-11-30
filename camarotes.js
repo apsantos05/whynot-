@@ -16,7 +16,7 @@
     if (C.grupo) { g.href = C.grupo; g.hidden = false; }
     if (!pronto) return;
     const img = document.getElementById("mapa-img");
-    img.width = cfg.largura; img.height = cfg.altura; img.alt = cfg.alt || "Mapa da festa"; img.src = cfg.imagem;
+    img.width = cfg.largura; img.height = cfg.altura; img.alt = cfg.alt || "Mapa da festa"; img.src = `${cfg.imagem}?v=2`;
     const svg = document.getElementById("mapa-spots");
     svg.setAttribute("viewBox", `0 0 ${cfg.largura} ${cfg.altura}`);
     const NS = "http://www.w3.org/2000/svg", grupos = new Map();

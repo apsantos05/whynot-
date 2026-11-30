@@ -62,9 +62,10 @@ window.WHYNOT = {
     largura: 473, altura: 590,          // medidas usadas em "pontos"
     alt: "Mapa da festa: lounges L1 a L4 de frente pro palco, L5 a L8 ao lado do palco e L9 a L11 no backstage",                            // descrição do mapa
     festa: "Xmas Party why not?",
+    local: "The House",
     data: "18/12",
     whatsapp: "5517933009122",
-    mensagem: "Oi! Vim pelo site da why not? e quero reservar o *{espaco}* para a *{festa}* do dia *{data}*. Ainda está disponível? Pode me passar os valores e como funciona a reserva?",
+    mensagem: "Oi! Vim pelo site da why not? e quero reservar o *{espaco}* na {local} para a *{festa}* do dia *{data}*. Ainda está disponível? Pode me passar os valores e como funciona a reserva?",
     // mude reservado para true quando o lounge for vendido
     espacos: [
       { nome: "Lounge L1", grupo: "De frente pro palco", pontos: "126,93 176,93 176,153 126,153", reservado: false },
