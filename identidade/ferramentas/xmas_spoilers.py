@@ -38,13 +38,6 @@ peca('story_spoiler_1_cortina-fechada.png', 'cortina_fechada.png', TOPO +
 peca('story_spoiler_2_cortina-entreaberta.png', 'cortina_entreaberta.png', TOPO +
      "<div class='c ouro' style='top:1400px;font-size:170px'>18.12</div>"
      "<div class='c cap' style='top:1615px;font-size:36px'>sexta-feira</div>", (150, 1.6))
-for d in DIAS:
-    peca(f'story_contagem_faltam-{d}.png', 'cortina_aberta.png', TOPO +
-         f"<div class='c cap' style='top:1355px;font-size:34px'>{'falta' if d == 1 else 'faltam'}</div>"
-         f"<div class='c ouro' style='top:1400px;font-size:190px'>{d} {'dia' if d == 1 else 'dias'}.</div>", (170, 1.9))
-# dia da festa
-peca('story_e-hoje.png', 'cortina_aberta.png', TOPO +
-     "<div class='c ouro' style='top:1390px;font-size:200px'>é hoje.</div>", (170, 1.9))
 # feed 4:5 de chamada com a cortina fechada
 peca('feed_chamada_cortina-fechada.png', 'cortina_fechada.png', topo(80, 520) +
      "<div class='c ouro' style='top:1130px;font-size:118px'>18.12</div>"
@@ -70,35 +63,34 @@ peca('feed_surpresa_luz-na-cortina.png', 'cortina_luz_feed.png', TOPO_APRESENTAM
 for f in ('_canto_e.png', '_canto_d.png'):
     if os.path.exists(P + f): os.remove(P + f)
 
-# ---- line completa (12.12) e ingressos (13 e 14.12) ----
+# ==== PADRÃO das peças com a cortina aberta (neon) ====
+# fundo sem a data gravada; a data entra sempre igual: "18.12" em Playfair itálico dourado + SEXTA-FEIRA em Cinzel espaçado.
+# Logo abaixo, um slot de mensagem com a mesma escala em todas as peças (MSG_STORY / MSG_FEED). Nada maior que isso.
+AB = 'cortina_aberta_limpa.png'
+def DATA(top, fs=96):
+    return (f"<div class='c ouro' style='top:{top}px;font-size:{fs}px'>18.12</div>"
+            f"<div class='c cap' style='top:{top + round(fs * 1.12)}px;font-size:{round(fs * .29)}px'>sexta-feira</div>")
+def fio(y, w):
+    return f"<div style='position:absolute;left:{540 - w // 2}px;width:{w}px;top:{y}px;height:1.5px;background:linear-gradient(90deg,rgba(232,196,110,0),#e8c46e,rgba(232,196,110,0))'></div>"
+def SELO(top, txt, fs, w):   # rótulo entre fios (save the date, line-up, faltam...)
+    return fio(top, w) + f"<div class='c cap' style='top:{top + round(fs * .55)}px;font-size:{fs}px;letter-spacing:.5em;padding-left:.5em;color:#f0d9a0'>{txt}</div>" + fio(top + round(fs * 2.25), w)
+def MSG(top, txt, fs):       # mensagem principal em dourado, escala única
+    return f"<div class='c ouro' style='top:{top}px;font-size:{fs}px'>{txt}</div>"
+# story: data em 1170, selo em 1340, mensagem em 1450 (fs 104)  |  feed (y0=250): data em 905, selo em 1060, mensagem em 1150 (fs 80)
+def story(nome, selo=None, msg=None, extra=''):
+    peca(nome, AB, TOPO + DATA(1170) + (SELO(1340, selo, 34, 300) if selo else '') + (MSG(1440, msg, 104) if msg else '') + extra, (170, 1.9))
+def feed(nome, selo=None, msg=None, extra=''):
+    peca(nome, AB, topo(70, 480) + DATA(905, 84) + (SELO(1050, selo, 28, 240) if selo else '') + (MSG(1140, msg, 80) if msg else '') + extra, (150, 2.0), H=1350, y0=250)
+for d in DIAS:
+    story(f'story_contagem_faltam-{d}.png', 'falta' if d == 1 else 'faltam', f"{d} {'dia' if d == 1 else 'dias'}.")
+story('story_e-hoje.png', 'é hoje', 'a cortina abre.')
+story('story_save-the-date.png', 'save the date')
+feed('feed_save-the-date.png', 'save the date')
+story('story_ingressos.png', 'ingressos', 'no link.')
+story('story_ultimos-ingressos.png', 'últimos ingressos', 'corre.')
 LINE = ['Oliver', 'Polão', 'Coiote', 'Carol', 'Baile do X', 'Maka b2b Possani']
-def grade_line(top, fs, passo):
-    h = ''
-    for i, n in enumerate(LINE):
-        h += f"<div class='c ouro' style='top:{top + i * passo}px;font-size:{fs}px'>{n}</div>"
-    return h
-def grade_2col(top, fs, passo):
-    h = ''
-    for i, n in enumerate(LINE):
-        x = 0 if i % 2 == 0 else 540
-        h += f"<div class='ouro' style='position:absolute;left:{x}px;width:540px;text-align:center;top:{top + (i // 2) * passo}px;font-size:{fs}px'>{n}</div>"
-    return h
-peca('story_line-completa.png', 'cortina_aberta.png', TOPO +
-     "<div class='c cap' style='top:1300px;font-size:28px'>line-up</div>" + grade_line(1345, 60, 72), (160, 1.8))
-peca('feed_line-completa.png', 'cortina_aberta.png', topo(70, 480) +
-     "<div class='c cap' style='top:960px;font-size:24px'>line-up</div>" + grade_2col(1000, 50, 70), (135, 2.0), H=1350, y0=340)
-peca('story_ingressos.png', 'cortina_aberta.png', TOPO +
-     "<div class='c cap' style='top:1355px;font-size:34px'>garanta o seu</div>"
-     "<div class='c ouro' style='top:1400px;font-size:150px'>ingressos<br>no link.</div>", (170, 1.9))
-peca('story_ultimos-ingressos.png', 'cortina_aberta.png', TOPO +
-     "<div class='c cap' style='top:1355px;font-size:34px'>corre</div>"
-     "<div class='c ouro' style='top:1400px;font-size:150px'>últimos<br>ingressos.</div>", (170, 1.9))
-def STD(top, fs, linha):
-    # selo discreto: SAVE THE DATE em Cinzel espaçado, entre dois fios dourados
-    fio = lambda y: f"<div style='position:absolute;left:{540 - linha // 2}px;width:{linha}px;top:{y}px;height:1.5px;background:linear-gradient(90deg,rgba(232,196,110,0),#e8c46e,rgba(232,196,110,0))'></div>"
-    return fio(top) + f"<div class='c cap' style='top:{top + round(fs * .55)}px;font-size:{fs}px;letter-spacing:.5em;padding-left:.5em;color:#f0d9a0'>save the date</div>" + fio(top + round(fs * 2.25))
-# save the date (sáb 05.12, junto com o reels da revelação) — fundo já traz o neon e "18.12 sexta-feira"
-peca('story_save-the-date.png', 'cortina_aberta.png', TOPO +
-     STD(1330, 44, 300), (170, 1.9))
-peca('feed_save-the-date.png', 'cortina_aberta.png', topo(70, 480) +
-     STD(1080, 34, 230), (150, 2.0), H=1350, y0=250)
+lista = lambda top, fs, passo: ''.join(f"<div class='c ouro' style='top:{top + i * passo}px;font-size:{fs}px'>{n}</div>" for i, n in enumerate(LINE))
+def lista2(top, fs, passo):
+    return ''.join(f"<div class='ouro' style='position:absolute;left:{0 if i % 2 == 0 else 540}px;width:540px;text-align:center;top:{top + (i // 2) * passo}px;font-size:{fs}px'>{n}</div>" for i, n in enumerate(LINE))
+story('story_line-completa.png', 'line-up', extra=lista(1430, 54, 64))
+feed('feed_line-completa.png', 'line-up', extra=lista2(1135, 44, 58))
