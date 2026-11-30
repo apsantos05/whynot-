@@ -69,3 +69,27 @@ peca('feed_surpresa_luz-na-cortina.png', 'cortina_luz_feed.png', TOPO_APRESENTAM
      "<div class='c cap' style='top:1262px;font-size:24px'>sexta-feira</div>", (215, 2.0), H=1350)
 for f in ('_canto_e.png', '_canto_d.png'):
     if os.path.exists(P + f): os.remove(P + f)
+
+# ---- line completa (12.12) e ingressos (13 e 14.12) ----
+LINE = ['Oliver', 'Polão', 'Coiote', 'Carol', 'Baile do X', 'Maka b2b Possani']
+def grade_line(top, fs, passo):
+    h = ''
+    for i, n in enumerate(LINE):
+        h += f"<div class='c ouro' style='top:{top + i * passo}px;font-size:{fs}px'>{n}</div>"
+    return h
+def grade_2col(top, fs, passo):
+    h = ''
+    for i, n in enumerate(LINE):
+        x = 0 if i % 2 == 0 else 540
+        h += f"<div class='ouro' style='position:absolute;left:{x}px;width:540px;text-align:center;top:{top + (i // 2) * passo}px;font-size:{fs}px'>{n}</div>"
+    return h
+peca('story_line-completa.png', 'cortina_aberta.png', TOPO +
+     "<div class='c cap' style='top:1300px;font-size:28px'>line-up</div>" + grade_line(1345, 60, 72), (160, 1.8))
+peca('feed_line-completa.png', 'cortina_aberta.png', topo(70, 480) +
+     "<div class='c cap' style='top:960px;font-size:24px'>line-up</div>" + grade_2col(1000, 50, 70), (135, 2.0), H=1350, y0=340)
+peca('story_ingressos.png', 'cortina_aberta.png', TOPO +
+     "<div class='c cap' style='top:1355px;font-size:34px'>garanta o seu</div>"
+     "<div class='c ouro' style='top:1400px;font-size:150px'>ingressos<br>no link.</div>", (170, 1.9))
+peca('story_ultimos-ingressos.png', 'cortina_aberta.png', TOPO +
+     "<div class='c cap' style='top:1355px;font-size:34px'>corre</div>"
+     "<div class='c ouro' style='top:1400px;font-size:150px'>últimos<br>ingressos.</div>", (170, 1.9))
