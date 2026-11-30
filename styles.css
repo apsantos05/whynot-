@@ -1001,3 +1001,4 @@ body.page-camarotes.tema-natal .map:not(.map--natal) img { filter: sepia(1) satu
 body.page-camarotes.tema-natal .spot:hover polygon, body.page-camarotes.tema-natal .spot:focus-visible polygon { fill: rgb(214 28 42 / .45); stroke: #f3d98f; }
 body.page-camarotes.tema-natal .chip:hover { background: rgb(13 69 38 / .7); }
 body.tema-natal .q-title__sub { margin-top: .3em; }
+body.page-camarotes .map--natal .spot.is-reserved polygon, body.page-camarotes .map--natal .spot.is-reserved:hover polygon { fill: rgb(23 4 7 / .82); stroke: rgb(243 217 143 / .45); }

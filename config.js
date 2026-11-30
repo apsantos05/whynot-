@@ -58,14 +58,27 @@ window.WHYNOT = {
   // "o mapa tá chegando" e o botão da página inicial não aparece.
   // espacos: { nome, grupo, pontos, reservado }, com "pontos" nas coordenadas da imagem ("x,y x,y x,y").
   mapaNatal: {
-    imagem: "",                         // ex.: "assets/natal/mapa.png"
-    largura: 0, altura: 0,              // tamanho da imagem em pixels
-    alt: "",                            // descrição do mapa
+    imagem: "assets/natal/mapa.png",    // feito com identidade/ferramentas/xmas_mapa.py
+    largura: 473, altura: 590,          // medidas usadas em "pontos"
+    alt: "Mapa da festa: lounges L1 a L4 de frente pro palco, L5 a L8 ao lado do palco e L9 a L11 no backstage",                            // descrição do mapa
     festa: "Xmas Party why not?",
     data: "18/12",
     whatsapp: "5517933009122",
     mensagem: "Oi! Vim pelo site da why not? e quero reservar o *{espaco}* para a *{festa}* do dia *{data}*. Ainda está disponível? Pode me passar os valores e como funciona a reserva?",
-    espacos: [],
+    // mude reservado para true quando o lounge for vendido
+    espacos: [
+      { nome: "Lounge L1", grupo: "De frente pro palco", pontos: "126,93 176,93 176,153 126,153", reservado: false },
+      { nome: "Lounge L2", grupo: "De frente pro palco", pontos: "178,93 228,93 228,153 178,153", reservado: false },
+      { nome: "Lounge L3", grupo: "De frente pro palco", pontos: "230,93 280,93 280,153 230,153", reservado: false },
+      { nome: "Lounge L4", grupo: "De frente pro palco", pontos: "282,93 332,93 332,153 282,153", reservado: false },
+      { nome: "Lounge L5", grupo: "Ao lado do palco", pontos: "82,364 132,364 132,424 82,424", reservado: false },
+      { nome: "Lounge L6", grupo: "Ao lado do palco", pontos: "132,364 182,364 182,424 132,424", reservado: false },
+      { nome: "Lounge L7", grupo: "Ao lado do palco", pontos: "291,364 341,364 341,424 291,424", reservado: false },
+      { nome: "Lounge L8", grupo: "Ao lado do palco", pontos: "341,364 391,364 391,424 341,424", reservado: false },
+      { nome: "Lounge L9", grupo: "Backstage", pontos: "170,488 220,488 220,548 170,548", reservado: false },
+      { nome: "Lounge L10", grupo: "Backstage", pontos: "221,488 271,488 271,548 221,548", reservado: false },
+      { nome: "Lounge L11", grupo: "Backstage", pontos: "272,488 322,488 322,548 272,548", reservado: false },
+    ],
   },
 
   // Line-up da semana (página inicial). Toda semana: troque o arquivo assets/semana/line-up.jpg
