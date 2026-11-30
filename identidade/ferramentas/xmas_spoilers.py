@@ -93,3 +93,8 @@ peca('story_ingressos.png', 'cortina_aberta.png', TOPO +
 peca('story_ultimos-ingressos.png', 'cortina_aberta.png', TOPO +
      "<div class='c cap' style='top:1355px;font-size:34px'>corre</div>"
      "<div class='c ouro' style='top:1400px;font-size:150px'>últimos<br>ingressos.</div>", (170, 1.9))
+# save the date (sáb 05.12, junto com o reels da revelação) — fundo já traz o neon e "18.12 sexta-feira"
+peca('story_save-the-date.png', 'cortina_aberta.png', TOPO +
+     "<div class='c ouro' style='top:1380px;font-size:150px'>save<br>the date.</div>", (170, 1.9))
+peca('feed_save-the-date.png', 'cortina_aberta.png', topo(70, 480) +
+     "<div class='c ouro' style='top:1000px;font-size:120px'>save the date.</div>", (135, 2.0), H=1350, y0=340)
