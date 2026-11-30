@@ -68,7 +68,8 @@ def particulas(n, seed):
     r = np.random.default_rng(seed)
     return dict(x=r.uniform(0, W, n), y=r.uniform(0, H, n), v=r.uniform(14, 46, n), s=r.uniform(1.2, 3.6, n), f=r.uniform(.4, 1.6, n), ph=r.uniform(0, 6.3, n))
 
-def reel(nome, cena, w_neon, y_neon, textos, trilha, sino_em=None, dur=10.0, seed=1):
+def reel(nome, cena, w_neon, y_neon, textos, trilha, sino_em=None, dur=10.0, seed=1, drop=None):
+    """drop: instante da batida forte da música -> flash, soco de zoom, neon estoura e partículas aceleram"""
     """textos: lista de (html, instante de entrada)"""
     base = cena_base(cena); neon = neon_layer(w_neon, y_neon)
     lays = camadas([h for h, _ in textos]); P = particulas(140, seed)
@@ -80,6 +81,8 @@ def reel(nome, cena, w_neon, y_neon, textos, trilha, sino_em=None, dur=10.0, see
     for i in range(N):
         t = i / FPS
         z = 1.10 - .10 * ease(t / dur * 1.15)          # zoom-out lento, assenta antes do fim
+        bate = np.exp(-(t - drop) / .15) if drop is not None and t >= drop else 0.0
+        z += .045 * bate
         M = cv2.getRotationMatrix2D((W / 2, H * .45), 0, z)
         bg = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         nz = cv2.warpAffine(neon, M, (W, H), flags=cv2.INTER_LINEAR)
@@ -87,10 +90,12 @@ def reel(nome, cena, w_neon, y_neon, textos, trilha, sino_em=None, dur=10.0, see
         if t < .7: k = 0
         elif t < 1.5: k = 1.0 if pisca[int((t - .7) * 30) % 40] > .45 else .12
         else: k = .93 + .07 * np.sin(t * 5.1)
+        k += .6 * bate
         fr = 1 - (1 - bg) * (1 - nz * k)
         # partículas douradas subindo e cintilando
         pl = np.zeros((H // 2, W // 2), np.float32)
-        ys = (P['y'] - P['v'] * t) % H; br = .5 + .5 * np.sin(P['ph'] + t * 3 * P['f'])
+        tp = t + (2.2 * min(1.0, max(0.0, t - drop)) if drop is not None and t >= drop else 0)
+        ys = (P['y'] - P['v'] * tp * (1 + 2 * bate)) % H; br = .5 + .5 * np.sin(P['ph'] + t * 3 * P['f'])
         for x, y, s, b in zip(P['x'], ys, P['s'], br):
             cv2.circle(pl, (int(x / 2), int(y / 2)), max(1, int(s / 2 + .5)), float(b), -1, cv2.LINE_AA)
         pl = cv2.GaussianBlur(pl, (0, 0), 1.6) * 1.6 + cv2.GaussianBlur(pl, (0, 0), 6) * 2.2
@@ -101,11 +106,12 @@ def reel(nome, cena, w_neon, y_neon, textos, trilha, sino_em=None, dur=10.0, see
             if a <= 0: continue
             Ls = np.roll(L, dy, axis=0) if dy else L
             al = Ls[..., 3:4] * a; fr = fr * (1 - al) + Ls[..., :3] * al
+        if bate: fr = fr + (1 - fr) * .22 * bate * np.array([1, .78, .5], np.float32)   # flash quente
         q = (np.clip(fr, 0, 1) * 255).astype(np.uint8); ff.stdin.write(q.tobytes()); ultimo = q
     ff.stdin.close(); ff.wait()
     Image.fromarray(ultimo).save(OUT + f'/{nome}_CAPA.png')
     # áudio: trilha com fade-out; sino quando o neon acende
-    ins = ['-i', tmp, '-i', TR + '/' + trilha]; filt = f"[1:a]volume=0.9,afade=t=out:st={dur - 1.0}:d=1.0[m]"; mix = '[m]'
+    ins = ['-i', tmp, '-i', TR + '/' + trilha]; filt = f"[1:a]volume=0.9,afade=t=out:st={dur - .25:.2f}:d=0.25[m]"; mix = '[m]'
     if sino_em is not None:
         ins += ['-i', TR + '/sino_b.mp3']; filt += f";[2:a]volume=0.55,adelay={int(sino_em * 1000)}|{int(sino_em * 1000)}[s];[m][s]amix=inputs=2:duration=first:normalize=0[a]"; mix = '[a]'
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', filt, '-map', '0:v', '-map', mix, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
@@ -113,15 +119,17 @@ def reel(nome, cena, w_neon, y_neon, textos, trilha, sino_em=None, dur=10.0, see
     os.remove(tmp); print(nome)
 
 os.makedirs(OUT, exist_ok=True)
-# 08.12 faltam 10: porta com o neon, deep house
+# trilhas próprias (ElevenLabs Music), uma por reels; o "drop" cai numa batida real de cada faixa
+# 08.12 faltam 10: porta + deep tech com caixinha de música; o neon acende no primeiro kick
 reel('reels_08.12_faltam-10', 'cena_faltam10.png', 560, 880,
-     [(TOPO, .3), (DATA(1300, 84), 2.0), (SELO(1440, 'faltam', 32, 300), 2.7), (MSG(1540, '10 dias.', 96), 3.3)],
-     'trilha_1_deephouse.mp3', sino_em=.7, seed=3)
-# 12.12 line completa: cabine, nomes entrando um a um no funk
+     [(TOPO, .3), (DATA(1300, 84), 2.4), (SELO(1440, 'faltam', 32, 300), 3.1), (MSG(1540, '10 dias.', 96), 3.6)],
+     'nova_deep_b.mp3', dur=10.0, seed=3, drop=1.5)
+# 12.12 line completa: baile funk com sino; nomes no ritmo, estouro na batida de 9.17s e corte seco junto com a música
 reel('reels_12.12_line-completa', 'cena_line.png', 460, 700,
-     [(TOPO, .3), (DATA(1110, 76), 1.8), (SELO(1240, 'line-up', 30, 280), 2.4)] + [(NOME(i, 1340, 54, 74), 3.1 + i * .55) for i in range(6)],
-     'trilha_4_funk.mp3', seed=5)
-# 15.12 faltam 3: globo, cinemática, fecha chamando pro ingresso
+     [(TOPO, .3), (DATA(1110, 76), 1.8), (SELO(1240, 'line-up', 30, 280), 2.4)] + [(NOME(i, 1340, 54, 74), t) for i, t in enumerate([2.48, 3.4, 4.32, 5.02, 5.48, 6.4])]
+     + [(CAP(1590, 'ingressos no link', 34), 9.3)],
+     'nova_funk_b.mp3', dur=11.3, seed=5, drop=9.17)
+# 15.12 faltam 3: trailer com relógio; impacto em 11.75s solta o "ingressos no link"
 reel('reels_15.12_faltam-3', 'cena_faltam3.png', 560, 880,
-     [(TOPO, .3), (DATA(1300, 84), 2.0), (SELO(1440, 'faltam', 32, 300), 2.7), (MSG(1540, '3 dias.', 96), 3.3), (CAP(1690, 'ingressos no link', 26), 5.2)],
-     'trilha_3_cinematica.mp3', sino_em=.7, seed=9)
+     [(TOPO, .3), (DATA(1300, 84), 1.93), (SELO(1440, 'faltam', 32, 300), 3.9), (MSG(1540, '3 dias.', 96), 4.88), (CAP(1690, 'ingressos no link', 26), 11.85)],
+     'nova_trailer_b.mp3', dur=13.0, seed=9, drop=11.75)
