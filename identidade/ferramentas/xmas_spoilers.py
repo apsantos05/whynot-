@@ -82,16 +82,44 @@ def story(nome, selo=None, msg=None, extra=''):
     peca(nome, AB, TOPO + DATA(1170) + (SELO(1340, selo, 34, 300) if selo else '') + (MSG(1440, msg, 104) if msg else '') + extra, (170, 1.9))
 def feed(nome, selo=None, msg=None, extra=''):
     peca(nome, AB, topo(70, 480) + DATA(905, 84) + (SELO(1050, selo, 28, 240) if selo else '') + (MSG(1140, msg, 80) if msg else '') + extra, (150, 2.0), H=1350, y0=250)
-for d in DIAS:
-    story(f'story_contagem_faltam-{d}.png', 'falta' if d == 1 else 'faltam', f"{d} {'dia' if d == 1 else 'dias'}.")
-story('story_e-hoje.png', 'é hoje', 'a cortina abre.')
+# ==== cada postagem com uma cena própria (gerada no ElevenLabs) + o neon da festa por cima (modo tela) ====
+NEON = None
+def neon_png():
+    global NEON
+    if NEON is None:
+        c = Image.open(F + AB).convert('RGB').crop((150, 560, 930, 1160))
+        NEON = c.point(lambda v: max(0, v - 62) * 1.35)   # parede vira preto, sobra só o tubo e o brilho
+    return NEON
+def fundo_cena(cena, w_neon=560, y_neon=880, H=1920, y0=0):
+    """cena 9:16 + neon "Xmas Party" fundido em modo tela; salva um fundo pronto e devolve o nome"""
+    bg = Image.open(F + cena).convert('RGB').resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 40, 2))
+    # escurece o terço de baixo antes do neon, para o neon e o texto lerem
+    g = Image.linear_gradient('L').resize((1080, 1920)).point(lambda v: int(min(235, max(0, (v - 105) * 1.9))))
+    bg = Image.composite(Image.new('RGB', bg.size, (8, 2, 3)), bg, g)
+    n = neon_png(); n = n.resize((w_neon, round(n.height * w_neon / n.width)), Image.LANCZOS)
+    x = (1080 - w_neon) // 2; reg = bg.crop((x, y_neon, x + n.width, y_neon + n.height))
+    bg.paste(ImageChops.screen(reg, n), (x, y_neon))
+    nome = '_pronto_' + cena; bg.crop((0, y0, 1080, y0 + H)).resize((1080, 1920) if H == 1920 else (1080, H)).save(F + nome); return nome
+# sombra radial atrás das logos, para lerem em cima de qualquer cena (globo, luzes)
+FUNDO_LOGO = "<div style='position:absolute;left:170px;right:170px;top:150px;height:270px;background:radial-gradient(ellipse at 50% 50%,rgba(6,1,2,.85),rgba(6,1,2,.5) 45%,rgba(6,1,2,0) 72%)'></div>"
+def story_cena(nome, cena, selo=None, msg=None, extra=''):
+    fb = fundo_cena(cena)
+    peca(nome, fb, FUNDO_LOGO + TOPO + DATA(1300, 84) + (SELO(1440, selo, 32, 300) if selo else '') + (MSG(1540, msg, 96) if msg else '') + extra, (240, 1.0))
+    os.remove(F + fb)
+for d, cena in zip(DIAS, ['cena_faltam10.png', 'cena_faltam7.png', 'cena_faltam3.png', 'cena_falta1.png']):
+    story_cena(f'story_contagem_faltam-{d}.png', cena, 'falta' if d == 1 else 'faltam', f"{d} {'dia' if d == 1 else 'dias'}.")
+story_cena('story_e-hoje.png', 'cena_ehoje.png', 'é hoje', 'a cortina abre.')
 story('story_save-the-date.png', 'save the date')
 feed('feed_save-the-date.png', 'save the date')
-story('story_ingressos.png', 'ingressos', 'no link.')
-story('story_ultimos-ingressos.png', 'últimos ingressos', 'corre.')
+# ingressos: o texto principal já vem gravado no bilhete dourado (cena gerada); por cima só logos + selo + mensagem curta, sem neon
+peca('story_ingressos.png', 'grav_ingressos.png', topo(1130, 500) + SELO(1330, 'ingressos', 32, 300) + MSG(1430, 'no link.', 96), (200, 1.1))
+peca('story_ultimos-ingressos.png', 'grav_ultimo.png', topo(1130, 500) + DATA(1290, 76) + MSG(1435, 'corre.', 96), (200, 1.1))
 LINE = ['Oliver', 'Polão', 'Coiote', 'Carol', 'Baile do X', 'Maka b2b Possani']
 lista = lambda top, fs, passo: ''.join(f"<div class='c ouro' style='top:{top + i * passo}px;font-size:{fs}px'>{n}</div>" for i, n in enumerate(LINE))
 def lista2(top, fs, passo):
     return ''.join(f"<div class='ouro' style='position:absolute;left:{0 if i % 2 == 0 else 540}px;width:540px;text-align:center;top:{top + (i // 2) * passo}px;font-size:{fs}px'>{n}</div>" for i, n in enumerate(LINE))
-story('story_line-completa.png', 'line-up', extra=lista(1430, 54, 64))
-feed('feed_line-completa.png', 'line-up', extra=lista2(1135, 44, 58))
+# line: cena da cabine; nomes em duas colunas embaixo
+fb = fundo_cena('cena_line.png', 460, 700)
+peca('story_line-completa.png', fb, FUNDO_LOGO + TOPO + DATA(1110, 76) + SELO(1240, 'line-up', 30, 280) + lista2(1340, 54, 74), (230, 1.0)); os.remove(F + fb)
+fb = fundo_cena('cena_line.png', 440, 640)
+peca('feed_line-completa.png', fb, topo(60, 460) + DATA(880, 64) + SELO(985, 'line-up', 24, 220) + lista2(1070, 44, 60), (150, 2.0), H=1350, y0=250); os.remove(F + fb)
