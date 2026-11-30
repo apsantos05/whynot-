@@ -1,41 +1,48 @@
-"""Quinta 03.12 na Bally: feed 1080x1350 com a line (Mari Ferro, Possani, Maycon Beats, Maka, Mexikanno).
-Fundo novo gerado no ElevenLabs (pista com lasers lilás). Tipografia da casa (Fraunces), paleta lavanda.
-Uso: python3 quinta_0312.py <pasta fontes fraunces>"""
+"""Quinta 03.12 na Bally: feed 1080x1350, cartaz tipográfico com a line em nomes grandes.
+Fundo novo do ElevenLabs (flash na pista, confete) em duotone preto -> violeta -> lavanda. Fraunces.
+Uso: python3 quinta_0312.py <pasta fontes fraunces> <fundo.png>"""
 import os, sys, base64, random
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageFilter, ImageOps
 from playwright.sync_api import sync_playwright
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FD = sys.argv[1]
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FD, FUNDO = sys.argv[1], sys.argv[2]
 P = R + '/quintas-bally/semanas/2026-12-03/'; LL = R + '/assets/logo/lavanda/logo-why-not-lavanda.png'
 b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
 sm = lambda t: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, t)))
-DEST, MED, AC = '#f1ecf8', '#bfb4d2', '#c9b4ff'
 W, H = 1080, 1350
+CREME, LAV, MED = '#f4eefb', '#c6b0ff', '#cfc3e6'
+NOMES = [('Mari Ferro', True), ('Possani', False), ('Maycon Beats', False), ('Maka', False), ('Mexikanno', False)]
 CSS = f"""@font-face{{font-family:Fr;font-style:italic;font-weight:100 900;src:url(data:font/woff2;base64,{b64(FD+'/fraunces-latin-full-italic.woff2')})}}
 @font-face{{font-family:FrR;font-weight:100 900;src:url(data:font/woff2;base64,{b64(FD+'/fraunces-latin-full-normal.woff2')})}}
 *{{margin:0;padding:0;box-sizing:border-box}} body{{width:{W}px;height:{H}px;background:transparent;position:relative;overflow:hidden}}
-.t{{position:absolute;left:68px;font-family:Fr;font-style:italic;font-weight:440;color:{DEST};line-height:.98;letter-spacing:-.014em;white-space:nowrap;font-variation-settings:"WONK" 0;text-shadow:0 2px 30px rgba(10,4,20,.7)}}
-.a{{color:{AC}}}
-.m{{position:absolute;left:72px;font-family:FrR;font-weight:400;color:{MED};white-space:nowrap;font-variation-settings:"opsz" 14,"WONK" 0;letter-spacing:.012em;font-feature-settings:"lnum";text-shadow:0 1px 16px rgba(10,4,20,.9)}}
-.c{{color:{DEST}}} .r{{position:absolute;left:72px;height:2px;width:130px;background:{AC}}}"""
-HTML = (f"<img src='data:image/png;base64,{b64(LL)}' style='position:absolute;left:72px;top:66px;width:190px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.85))'>"
-  "<div class='m' style='left:auto;right:72px;top:88px;font-size:25px'>quinta, por que não?</div>"
-  "<div class='m c' style='top:800px;font-size:29px'>quinta, 03.12, na Bally Club</div>"
-  "<div class='t' style='top:846px;font-size:112px'>DJ <span class='a'>Mari Ferro.</span></div>"
-  "<div class='r' style='top:990px'></div>"
-  "<div class='t' style='top:1020px;font-size:62px'>Possani</div>"
-  "<div class='t' style='left:560px;top:1020px;font-size:62px'>Maycon Beats</div>"
-  "<div class='t' style='top:1094px;font-size:62px'>Maka</div>"
-  "<div class='t' style='left:560px;top:1094px;font-size:62px'>Mexikanno</div>"
-  "<div class='m c' style='top:1206px;font-size:28px'>ingressos no link da bio.</div>")
+.m{{position:absolute;font-family:FrR;font-weight:420;color:{MED};white-space:nowrap;font-variation-settings:"opsz" 14,"WONK" 0;letter-spacing:.01em;font-feature-settings:"lnum";text-shadow:0 1px 14px rgba(8,4,18,.9)}}
+.c{{color:{CREME}}}
+#nomes{{position:absolute;left:60px;right:60px;top:560px}}
+.n{{display:block;font-family:Fr;font-style:italic;white-space:nowrap;letter-spacing:-.025em;line-height:.9;font-variation-settings:"WONK" 1,"SOFT" 50;text-shadow:0 4px 40px rgba(8,4,18,.55)}}
+.n.h{{font-weight:620;color:{CREME}}} .n.o{{font-weight:430;color:{LAV}}} .n.o:nth-child(odd){{color:{CREME}}}
+.dj{{font-family:FrR;font-size:26px;letter-spacing:.06em;color:{LAV};margin:0 0 6px 6px;display:block;font-variation-settings:"opsz" 14}}"""
+HTML = (f"<img src='data:image/png;base64,{b64(LL)}' style='position:absolute;left:64px;top:62px;width:200px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.85))'>"
+  "<div class='m c' style='right:64px;top:74px;font-size:27px'>quinta, 03.12</div>"
+
+  "<div id='nomes'>" + ''.join(f"<span class='n {'h' if h else 'o'}'>{n}</span>" for n, h in NOMES) + "</div>"
+  "<div class='m c' style='left:64px;bottom:64px;font-size:27px'>na Bally Club</div>"
+  "<div class='m' style='right:64px;bottom:64px;font-size:27px'>ingressos no link da bio.</div>")
+FIT = """() => { const box = document.getElementById('nomes'); const max = box.clientWidth;
+  document.querySelectorAll('.n').forEach(el => { let s = el.classList.contains('h') ? 230 : 112; el.style.fontSize = s + 'px';
+    el.style.display = 'inline-block'; while (el.scrollWidth > max && s > 40) { s -= 2; el.style.fontSize = s + 'px'; } el.style.display = 'block'; });
+  const r = box.getBoundingClientRect(); box.style.top = (1215 - r.height) + 'px'; return box.getBoundingClientRect().bottom; }"""
 def coluna(f):
     c = Image.new('L', (1, H)); c.putdata([round(255 * min(1, max(0, f(y)))) for y in range(H)]); return c.resize((W, H))
-bg = Image.open(P + 'fundo_elevenlabs.png').convert('RGB').resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 40, 2))
-esc = lambda y: .35 * (1 - sm((y - 40) / 200)) + .82 * sm((y - 560) / 330)
-bg = Image.composite(Image.new('RGB', (W, H), (8, 5, 14)), bg, coluna(esc)).convert('RGBA')
+im = Image.open(FUNDO).convert('RGB').resize((W, H), Image.LANCZOS)
+g = ImageOps.autocontrast(ImageOps.grayscale(im), cutoff=.6)
+def tom(v, c0, c1, c2):  # duotone preto -> violeta -> lavanda clara
+    t = v / 255; return round(c0 + (c1 - c0) * min(1, t * 1.7)) if t < .6 else round(c1 + (c2 - c1) * (t - .6) / .4)
+duo = Image.merge('RGB', [g.point(lambda v, a=a, b=b, c=c: tom(v, a, b, c)) for a, b, c in zip((6, 3, 14), (74, 32, 140), (232, 220, 255))])
+duo = duo.filter(ImageFilter.UnsharpMask(1.2, 40, 2))
+bg = Image.composite(Image.new('RGB', (W, H), (6, 3, 14)), duo, coluna(lambda y: .45 * (1 - sm((y - 30) / 220)) + .62 * sm((y - 420) / 300))).convert('RGBA')
 with sync_playwright() as p:
     br = p.chromium.launch(); pg = br.new_page(viewport={'width': W, 'height': H})
     pg.set_content(f"<style>{CSS}</style>{HTML}"); pg.evaluate('document.fonts.ready.then(()=>0)'); pg.wait_for_timeout(300)
-    pg.screenshot(path=P + '_t.png', omit_background=True); br.close()
+    fim = pg.evaluate(FIT); print('nomes terminam em', round(fim)); pg.screenshot(path=P + '_t.png', omit_background=True); br.close()
 bg.alpha_composite(Image.open(P + '_t.png')); os.remove(P + '_t.png')
-random.seed(9); n = Image.effect_noise((W, H), 20).convert('RGB'); out = Image.blend(bg.convert('RGB'), ImageChops.overlay(bg.convert('RGB'), n), .05)
+random.seed(9); n = Image.effect_noise((W, H), 22).convert('RGB'); out = Image.blend(bg.convert('RGB'), ImageChops.overlay(bg.convert('RGB'), n), .07)
 out.save(P + 'feed_quinta_03.12.png'); print('ok')
