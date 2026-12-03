@@ -112,7 +112,14 @@ story_cena('story_e-hoje.png', 'cena_ehoje.png', 'é hoje', 'a cortina abre.')
 story('story_save-the-date.png', 'save the date')
 feed('feed_save-the-date.png', 'save the date')
 # ingressos: o texto principal já vem gravado no bilhete dourado (cena gerada); por cima só logos + selo + mensagem curta, sem neon
-peca('story_ingressos.png', 'grav_ingressos.png', topo(1130, 500) + SELO(1330, 'ingressos', 32, 300) + MSG(1430, 'no link.', 96), (200, 1.1))
+# valores do lote (definidos em 03.12): pista e backstage lado a lado, legenda em Cinzel, valor em Playfair dourado
+LOTE = '1º lote · unissex'
+def PRECOS(top, cap=24, val=84, gap=200):
+    col = lambda x, c, v: (f"<div class='cap' style='position:absolute;left:{x - 200}px;width:400px;text-align:center;top:{top}px;font-size:{cap}px'>{c}</div>"
+                           f"<div class='ouro' style='position:absolute;left:{x - 200}px;width:400px;text-align:center;top:{top + round(cap * 1.5)}px;font-size:{val}px'>{v}</div>")
+    return col(540 - gap, 'pista', 'R$ 20') + col(540 + gap, 'backstage', 'R$ 40') + \
+        f"<div style='position:absolute;left:539px;top:{top + 6}px;width:1.5px;height:{round(cap * 1.5 + val)}px;background:linear-gradient(180deg,rgba(232,196,110,0),#e8c46e,rgba(232,196,110,0))'></div>"
+peca('story_ingressos.png', 'grav_ingressos.png', topo(1110, 480) + SELO(1250, 'ingressos', 30, 300) + PRECOS(1362) + f"<div class='c cap' style='top:1508px;font-size:22px;color:#e9cf96'>{LOTE}</div>" + MSG(1566, 'no link.', 72), (200, 1.1))
 peca('story_ultimos-ingressos.png', 'grav_ultimo.png', topo(1130, 500) + DATA(1290, 76) + MSG(1435, 'corre.', 96), (200, 1.1))
 LINE = ['Oliver', 'Polão', 'Coiote', 'Carol', 'Baile do X', 'Maka b2b Possani']
 lista = lambda top, fs, passo: ''.join(f"<div class='c ouro' style='top:{top + i * passo}px;font-size:{fs}px'>{n}</div>" for i, n in enumerate(LINE))
@@ -135,5 +142,5 @@ for d, cena in zip(DIAS, ['cena_faltam10.png', 'cena_faltam7.png', 'cena_faltam3
     feed_cena(f'feed_contagem_faltam-{d}.png', cena, 'falta' if d == 1 else 'faltam', f"{d} {'dia' if d == 1 else 'dias'}.", y0, yn)
 feed_cena('feed_e-hoje.png', 'cena_ehoje.png', 'é hoje', 'a cortina abre.')
 # bilhetes: sem neon, logos embaixo do objeto como no story
-peca('feed_ingressos.png', 'grav_ingressos.png', topo(800, 440) + SELO(950, 'ingressos', 26, 240) + MSG(1035, 'no link.', 80), (150, 1.6), H=1350, y0=170)
+peca('feed_ingressos.png', 'grav_ingressos.png', topo(770, 400) + SELO(880, 'ingressos', 24, 240) + PRECOS(975, 20, 68, 180) + f"<div class='c cap' style='top:1093px;font-size:19px;color:#e9cf96'>{LOTE}</div>" + MSG(1140, 'no link.', 60), (150, 1.6), H=1350, y0=170)
 peca('feed_ultimos-ingressos.png', 'grav_ultimo.png', topo(870, 440) + DATA(975, 64) + MSG(1105, 'corre.', 80), (150, 1.6), H=1350, y0=190)
