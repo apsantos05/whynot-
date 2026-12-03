@@ -18,7 +18,7 @@ fin, raw = ler(FIN), ler(RAW)
 NR = len(raw)
 # FINAL = começo da IA esticado (abertura "why not? apresenta") e depois a IA em velocidade normal, 36 quadros atrasada
 def qual_raw(i):
-    return min(NR - 1, max(0, i - 36)) if i >= 88 else min(7, i // 12)
+    return min(NR - 1, max(0, i - 36)) if i >= 88 else 12   # na abertura a cortina está parada: usa um quadro já aceso (os primeiros da IA vêm do preto)
 
 pena = np.zeros((Y1 - Y0, X1 - X0), np.float32); pena[8:-8, 8:-8] = 1
 pena = cv2.GaussianBlur(pena, (0, 0), 4)[..., None]
@@ -40,6 +40,10 @@ for i, f in enumerate(fin):
         m = ((m > 0) | (fraco & perto)).astype(np.uint8)
         m = cv2.dilate(m * 255, np.ones((9, 9), np.uint8)); reg = cv2.inpaint(reg, m, 7, cv2.INPAINT_TELEA); pintados += 1
     out = f.copy(); base = out[Y0:Y1, X0:X1].astype(np.float32)
-    out[Y0:Y1, X0:X1] = (base * (1 - pena) + reg.astype(np.float32) * pena).astype(np.uint8)
+    # iguala o brilho do remendo ao do quadro final (a abertura tem escurecimento por cima), medindo na borda da caixa
+    anel = (pena[..., 0] < .35)
+    ganho = (base[anel].mean() + .5) / (reg.astype(np.float32)[anel].mean() + .5)   # um ganho só (não por cor), pra não tingir
+    reg = np.clip(reg.astype(np.float32) * np.clip(ganho, 0, 3), 0, 255)
+    out[Y0:Y1, X0:X1] = (base * (1 - pena) + reg * pena).astype(np.uint8)
     enc.stdin.write(out.tobytes())
 enc.stdin.close(); enc.wait(); print(len(fin), 'quadros,', pintados, 'com limpeza do why not?')
