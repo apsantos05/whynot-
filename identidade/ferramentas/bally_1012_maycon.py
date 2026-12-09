@@ -58,11 +58,9 @@ for nome in ['mari', 'mex', 'possani', 'thiago', 'maycon']:
 y0, y1 = L['fade']; g = np.clip((np.arange(H) - y0) / (y1 - y0), 0, 1) ** 1.3
 al = np.array(gente.split()[3], np.float32) * (1 - g)[:, None]
 gente.putalpha(Image.fromarray(al.astype(np.uint8)))
-bg.alpha_composite(gente)
 # escurece a base atrás dos textos
 d = np.clip((np.arange(H) - y0 * .95) / (H - y0 * .95), 0, 1)[:, None] * np.ones((1, W))
 sombra = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sombra.putalpha(Image.fromarray((d ** .8 * 150).astype(np.uint8)))
-bg.alpha_composite(sombra)
 
 # textos e moldura
 OURO = '#d4b26a'; COR = OURO if L['ouro'] else '#e8e8ea'
@@ -105,10 +103,17 @@ else:
             f"<img class='a mb' src='data:image/png;base64,{b64(LOGO_MB)}' style='left:{1252-250}px;top:575px;width:500px'>"
             f"<div class='a nomes' style='left:520px;width:1464px;text-align:center;top:968px;font-size:40px'>MARI FERRO <b>•</b> POSSANI <b>•</b> MEXIKANNO <b>•</b> THIAGO GUIMARÃES</div>"
             f"<div class='a end' style='left:520px;width:1464px;text-align:center;top:1052px;font-size:24px'>BALLY CLUB – AV. DR. ALBERTO ANDALÓ, 3837</div>")
-with sync_playwright() as p:
-    br = p.chromium.launch(); pg = br.new_page(viewport={'width': W, 'height': H})
-    pg.set_content(f"<style>{CSS}</style>{html}"); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(300)
-    pg.screenshot(path='/tmp/_txt.png', omit_background=True); br.close()
+# moldura fica ATRÁS das pessoas (como na arte original da Bally): fundo > moldura > pessoas > textos
+i = html.index('</div>') + 6; html_moldura, html_txt = html[:i], html[i:]
+def render(h, path):
+    with sync_playwright() as p:
+        br = p.chromium.launch(); pg = br.new_page(viewport={'width': W, 'height': H})
+        pg.set_content(f"<style>{CSS}</style>{h}"); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(300)
+        pg.screenshot(path=path, omit_background=True); br.close()
+render(html_moldura, '/tmp/_moldura.png'); render(html_txt, '/tmp/_txt.png')
+bg.alpha_composite(Image.open('/tmp/_moldura.png'))
+bg.alpha_composite(gente)
+bg.alpha_composite(sombra)
 bg.alpha_composite(Image.open('/tmp/_txt.png'))
 bg.convert('RGB').save(OUT)
 print(OUT)
