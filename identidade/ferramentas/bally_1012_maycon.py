@@ -27,7 +27,7 @@ L = {
  'feed': dict(W=1080, H=1350, ouro=True,
    pess={'mari': (178, 350, 140), 'mex': (905, 350, 140), 'possani': (342, 322, 152), 'thiago': (738, 322, 152), 'maycon': (540, 295, 198)},
    fade=(700, 880), fade_ind={'mari': (590, 700)}),
- 'site': dict(W=2048, H=1200, ouro=False,
+ 'site': dict(W=2048, H=1200, ouro=True,
    pess={'mari': (770, 235, 150), 'mex': (1735, 235, 150), 'possani': (975, 208, 165), 'thiago': (1525, 208, 165), 'maycon': (1252, 180, 215)},
    fade=(690, 880), fade_ind={'mari': (640, 760)}),
 }[FMT]
@@ -99,7 +99,7 @@ else:
     html = (f"<div class='a frame' style='left:64px;right:64px;top:56px;bottom:56px;border-radius:36px'></div>"
             f"<img class=a src='data:image/png;base64,{b64('/tmp/_bally_logo.png')}' style='left:150px;top:230px;width:330px'>"
             f"<div class='a data' style='left:150px;top:440px;font-size:76px;line-height:1.12'>10.DEZ <i>/</i><br><span>QUI.22H</span></div>"
-            f"<div class='a' style='left:150px;top:648px;width:300px;height:3px;background:linear-gradient(90deg,#fff0,#fff,#fff0);box-shadow:0 0 10px #fff'></div>"
+            f"<div class='a' style='left:150px;top:648px;width:300px;height:3px;background:linear-gradient(90deg,#d4b26a00,{COR},#d4b26a00);box-shadow:0 0 10px {COR}'></div>"
             f"<img class='a mb' src='data:image/png;base64,{b64(LOGO_MB)}' style='left:{1252-250}px;top:575px;width:500px'>"
             f"<div class='a nomes' style='left:520px;width:1464px;text-align:center;top:968px;font-size:40px'>MARI FERRO <b>•</b> POSSANI <b>•</b> MEXIKANNO <b>•</b> THIAGO GUIMARÃES</div>"
             f"<div class='a end' style='left:520px;width:1464px;text-align:center;top:1052px;font-size:24px'>BALLY CLUB – AV. DR. ALBERTO ANDALÓ, 3837</div>")
