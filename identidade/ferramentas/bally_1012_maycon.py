@@ -27,6 +27,9 @@ L = {
  'lista': dict(W=1080, H=1920, ouro=True,
    pess={'mari': (172, 470, 165), 'mex': (910, 470, 165), 'possani': (334, 440, 178), 'thiago': (746, 440, 178), 'maycon': (540, 408, 228)},
    fade=(840, 1040), fade_ind={'mari': (740, 880)}),
+ 'hoje': dict(W=1080, H=1920, ouro=True,
+   pess={'mari': (172, 515, 160), 'mex': (910, 515, 160), 'possani': (334, 486, 172), 'thiago': (746, 486, 172), 'maycon': (540, 455, 220)},
+   fade=(870, 1060), fade_ind={'mari': (775, 905)}),
  'feed': dict(W=1080, H=1350, ouro=True,
    pess={'mari': (178, 350, 140), 'mex': (905, 350, 140), 'possani': (342, 322, 152), 'thiago': (738, 322, 152), 'maycon': (540, 295, 198)},
    fade=(700, 880), fade_ind={'mari': (590, 700)}),
@@ -105,6 +108,22 @@ elif FMT == 'lista':
             f"<div class='a c nomes' style='top:1522px;font-size:24px;font-weight:600'>com nome na lista até 00h</div>"
             f"<div class='a c end' style='top:1572px;font-size:16px'>BALLY CLUB – AV. DR. ALBERTO ANDALÓ, 3837</div>"
             f"<div class='a c end' style='top:1628px;font-size:18px;color:{COR}'>LINK DA LISTA ABAIXO ↓</div>")
+elif FMT == 'hoje':
+    html = (f"<div class='a frame' style='left:96px;right:96px;top:96px;bottom:96px'></div>"
+            f"<img class=a src='data:image/png;base64,{b64('/tmp/_bally_logo.png')}' style='left:{540-120}px;top:128px;width:220px'>"
+            f"<div class='a c data' style='top:278px;font-size:104px;line-height:1;letter-spacing:.02em'>É HOJE</div>"
+            f"<div class='a c data' style='top:392px;font-size:34px'>10.DEZ <i>/</i> <span>QUI.22H</span></div>"
+            f"<img class='a mb' src='data:image/png;base64,{b64(LOGO_MB)}' style='left:{540-230}px;top:900px;width:460px'>"
+            f"<div class='a c nomes' style='top:1236px;font-size:32px'>MARI FERRO <b>•</b> POSSANI</div>"
+            f"<div class='a c nomes' style='top:1284px;font-size:32px'>MEXIKANNO <b>•</b> THIAGO GUIMARÃES</div>"
+            f"<div class='a' style='left:330px;width:420px;top:1360px;height:2px;background:linear-gradient(90deg,#d4b26a00,{COR},#d4b26a00)'></div>"
+            f"<div class='a c end' style='top:1382px;font-size:22px;color:{COR};font-weight:700;letter-spacing:.22em'>LISTA VIP ROLANDO NO GRUPO</div>"
+            f"<div class='a' style='left:150px;width:390px;top:1430px;text-align:center'><div class=end style='font-size:20px'>HOMEM</div><div class=data style='font-size:66px;line-height:1.1'>R$ 20</div></div>"
+            f"<div class='a' style='left:540px;width:390px;top:1430px;text-align:center'><div class=end style='font-size:20px'>MULHER</div><div class=data style='font-size:66px;line-height:1.1;color:{COR}'>FREE</div></div>"
+            f"<div class='a' style='left:539px;top:1438px;width:2px;height:96px;background:linear-gradient(180deg,#d4b26a00,{COR},#d4b26a00)'></div>"
+            f"<div class='a c nomes' style='top:1552px;font-size:24px;font-weight:600'>com nome na lista até 00h</div>"
+            f"<div class='a c end' style='top:1602px;font-size:16px'>BALLY CLUB – AV. DR. ALBERTO ANDALÓ, 3837</div>"
+            f"<div class='a c end' style='top:1658px;font-size:18px;color:{COR}'>LINK DO GRUPO ABAIXO ↓</div>")
 elif FMT == 'feed':
     html = (f"<div class='a frame' style='left:64px;right:64px;top:64px;bottom:64px'></div>"
             f"<img class=a src='data:image/png;base64,{b64('/tmp/_bally_logo.png')}' style='left:{540-115}px;top:104px;width:230px'>"
