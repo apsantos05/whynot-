@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image, ImageFilter, ImageChops
 
 LOGO, LUZ, OUT = sys.argv[1:4]
+W_LOGO = int(sys.argv[4]) if len(sys.argv) > 4 else 760; CY = int(sys.argv[5]) if len(sys.argv) > 5 else 640
 S = 1080
 # fundo: veludo vinho com vinheta (o perfil é recortado em círculo)
 y, x = np.mgrid[0:S, 0:S] / S
@@ -25,8 +26,8 @@ lg = Image.open(LOGO).convert('RGBA')
 lum = lg.convert('L'); lo, hi = lum.getextrema()
 f = lambda a, b: (lambda v: round(a + (b - a) * max(0, min(1, (v - lo) / max(1, hi - lo))) ** 1.1))
 gold = Image.merge('RGB', [lum.point(f(a, b)) for a, b in zip((110, 66, 14), (255, 222, 140))]); gold.putalpha(lg.split()[3]); lg = gold
-w = 760; lg = lg.resize((w, round(lg.height * w / lg.width)), Image.LANCZOS)
-px, py = (S - w) // 2, 640 - lg.height // 2
+w = W_LOGO; lg = lg.resize((w, round(lg.height * w / lg.width)), Image.LANCZOS)
+px, py = (S - w) // 2, CY - lg.height // 2
 glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); a = Image.new('L', (S, S), 0)
 a.paste(lg.split()[3], (px, py)); a = a.filter(ImageFilter.GaussianBlur(28)).point(lambda v: int(v * .55))
 glow = Image.merge('RGBA', [Image.new('L', (S, S), 255), Image.new('L', (S, S), 190), Image.new('L', (S, S), 90), a])
